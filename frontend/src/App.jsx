@@ -60,7 +60,7 @@ export default function App() {
       if (!qRes.ok) throw new Error(`Could not fetch data for ${tickerSymbol}`);
       const qData = await qRes.json();
 
-      const hRes = await fetch(`${API_BASE}/stock/history?symbol=${tickerSymbol}&period=6m`);
+      const hRes = await fetch(`${API_BASE}/stock/history?symbol=${tickerSymbol}&period=6mo`);
       const hData = hRes.ok ? await hRes.json() : { history: [] };
 
       setQuote(qData);

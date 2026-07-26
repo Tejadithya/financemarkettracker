@@ -146,7 +146,7 @@ def get_stock_quote(symbol: str = Query(..., description="Stock symbol, e.g. AAP
         raise HTTPException(status_code=400, detail=f"Error fetching quote for '{symbol}': {str(e)}")
 
 @app.get("/api/stock/history")
-def get_stock_history(symbol: str = Query(...), period: str = Query("6m")):
+def get_stock_history(symbol: str = Query(...), period: str = Query("6mo")):
     try:
         ticker = yf.Ticker(symbol)
         df = ticker.history(period=period)
