@@ -1,55 +1,86 @@
-# Financely
+# Financely - AI Based Financial Adviser & Market Tracker
 
-<center><img src="assets/logo.png" alt="logo" height="200px" width="270px"></center>
-Financely is an AI based financial adviser and user portfolio management system. The aim of this project is to help people become financially independent by demystifying trading and the stock market and making them more accessible to people without a formal education in the field.
+Financely is a modern full-stack AI-based financial adviser and portfolio management tracker designed to make stock market analytics, technical indicators, and AI financial sentiment accessible to everyone.
 
-# Setting up and running the project
+![Financely Demo](https://img.shields.io/badge/Status-Upgraded-success) ![Python](https://img.shields.io/badge/Python-3.12+-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-v0.139+-green) ![Vite](https://img.shields.io/badge/Frontend-Vite%2BReact-646CFF)
 
-1. Fork the repo and clone it
-```
-git clone https://github.com/EnigmAI/Financely.git
-cd financely
-```
-2. Activate your conda or virtual Python environment
-3. To download the required packages run the commands below
-```
+---
+
+## 🚀 Key Features
+
+1. **Real-time Market Data & Interactive Charts**
+   - Live ticker lookup, interactive candlestick & line charts (powered by Chart.js & yfinance).
+   - High/Low stats, volume tracking, market cap, P/E ratios, and price percentage changes.
+
+2. **Technical Analysis Indicators**
+   - **RSI** (Relative Strength Index)
+   - **MACD** & Signal line crossover analysis
+   - **EMA / SMA** (Exponential and Simple Moving Averages)
+   - **OBV** (On-Balance Volume)
+   - **Pivot Points** & Support/Resistance calculation
+
+3. **Fundamental Analysis & Valuation**
+   - **Piotroski F-Score**: 9-criterion fundamental analysis scoring system.
+   - Financial statement breakdown and strength classification.
+
+4. **AI Financial Adviser & Sentiment Analysis**
+   - Integrated AI financial advisor assistant for real-time market Q&A, asset allocation advice, and trading strategies.
+   - Financial sentiment analysis engine evaluating news headlines and market trends.
+
+5. **Portfolio & Watchlist Manager**
+   - Add/remove stocks, track target prices, record purchase price vs live price with automatic P&L and ROI performance metrics.
+
+---
+
+## 🛠️ Architecture & Tech Stack
+
+- **Backend**: Python FastAPI (Async, REST API), Uvicorn server, `yfinance`, `pandas`, `numpy`, `torch`, `transformers`.
+- **Frontend**: Vite + React, Tailwind / Vanilla CSS design system, Lucide icons, Chart.js / Financial Canvas.
+
+---
+
+## ⚙️ Running Locally
+
+### 1. Backend Setup
+```bash
+# Navigate to backend directory
+cd backend
+
+# Install dependencies
 pip install -r requirements.txt
-```
-4. Download our sentiment analysis model from <a href='https://drive.google.com/file/d/1vGN0481ovU6mQZkgKO2lLAGMKnXVbufi/view?usp=sharing'>here</a> and place it inside the directory `Financely/basic_app/`
 
-5. After the above setup, run the following commands
+# Start FastAPI application
+python main.py
 ```
-python manage.py migrate
-python manage.py makemigrations basic_app
-python manage.py migrate
-```
-6. To start the backend server run the following command
-```
-python manage.py runserver
-```
-7. Open your browser and navigate to the url below
-```
-http://localhost:8000
-```
+Backend will start on `http://localhost:8000`. API docs available at `http://localhost:8000/docs`.
 
-# Models and Analysis
+### 2. Frontend Setup
+```bash
+# Open a new terminal in project root
+cd frontend
 
-1. <strong>Technical Analysis Indicators</strong>:
-    - RSI
-    - MACD
-    - EMA
-    - SMA
-    - OBV
-    - Pivot Points
-2. <strong>Financial Analysis</strong> - Piotroski Score
-3. <strong>Price Forecasting</strong> - Facebook Prophet Model
-4. <strong>Sentiment Analysis</strong> - Fine-tuned BERT model
+# Install Node dependencies
+npm install
 
-# Preview
+# Start Vite development server
+npm run dev
+```
+Frontend application will run on `http://localhost:5173`.
 
-Project Demo Video Link - https://drive.google.com/file/d/1ehs1m1HP4O2smAXmWmnmH4Y-k36jBmf0/view?usp=sharing
+---
 
-| ![](assets/1.png) | ![](assets/2.png) |
-|:------------------|:------------------|
-| ![](assets/3.png) | ![](assets/4.png) |
-| ![](assets/5.png) | ![](assets/6.png) |
+## 📊 Technical Indicators Overview
+
+| Indicator | Type | Purpose |
+|---|---|---|
+| **RSI** | Oscillator | Measures momentum & overbought (>70) / oversold (<30) levels |
+| **MACD** | Trend/Momentum | Captures trend changes via MACD vs Signal line cross |
+| **SMA / EMA** | Trend | Smoothes price action to identify direction & dynamic support |
+| **OBV** | Volume | Uses volume flow to predict price movements |
+| **Piotroski Score** | Fundamental | Evaluates company financial strength on a 0-9 scale |
+
+---
+
+## 📜 License
+
+MIT License. See [LICENSE](file:///C:/Users/Teja%20Dithya/Music/financemarkettracker/LICENSE) for details.
